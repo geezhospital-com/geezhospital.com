@@ -1,6 +1,28 @@
 {
   "vacancies": [
     {
+      "id": "vac-1797852294418",
+      "title": "Pharmacist / Pharmacy Technician",
+      "titleTig": "ፋርማሲስት / ፋርማሲ ቴክኒሻን",
+      "department": "Pharmacy",
+      "positions": 2,
+      "type": "Full Time",
+      "startDate": "2026-12-21",
+      "deadline": "2026-12-24",
+      "requirements": [
+        "- BSc/Degree in Pharmacy or Pharmacy Technician diploma/certificate",
+        "-Experience: 2+ years for Pharmacy Technician; 0+ years for Pharmacist",
+        "-Valid professional license",
+        "- Good communication and teamwork skills"
+      ],
+      "salary": "scale",
+      "category": "Pharmacy",
+      "postedDate": "2026-12-21",
+      "applyEmail": "geezhospital@gmail.com",
+      "applyWhatsApp": "0937408660/0942202425/0911179955",
+      "applyDirect": true
+    },
+    {
       "id": "vac-1784541191743",
       "title": "Pharmacy technician/Pharmacist",
       "titleTig": "ፋርማሲ ቴክኒሻን/ፋርማሲስት",
