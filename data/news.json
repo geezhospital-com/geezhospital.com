@@ -9,7 +9,8 @@
       "body": "Test post - ignore",
       "images": [
         "images/news/news_1797932713521_n39h3.png"
-      ]
+      ],
+      "slug": "test-post-ignore"
     },
     {
       "id": "article-1794996655703",
