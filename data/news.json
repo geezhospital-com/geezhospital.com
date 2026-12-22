@@ -1,6 +1,17 @@
 {
   "articles": [
     {
+      "id": "article-1797946132699",
+      "title": "Test post - ignore",
+      "date": "2026-12-22",
+      "category": "Announcement",
+      "excerpt": "Test post",
+      "body": "test post-ignore",
+      "images": [
+        "images/news/news_1797946124398_po083.png"
+      ]
+    },
+    {
       "id": "article-1794996655703",
       "title": "ዘሐጉስ ብስራት ካብ ግዕዝ ሆስፒታል – ኣኽሱም! ዘመናዊ ናይ ዩሮሎጂ (Uro-Endoscopy) ግልጋሎት ጀሚርና።",
       "date": "2026-11-18",
