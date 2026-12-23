@@ -1,6 +1,17 @@
 {
   "articles": [
     {
+      "id": "article-1798032419986",
+      "title": "Test post-signore it",
+      "date": "2026-12-23",
+      "category": "Announcement",
+      "excerpt": "Test post-signore it",
+      "body": "Test post-signore it",
+      "images": [
+        "images/news/news_1798032391721_facy7.jpg"
+      ]
+    },
+    {
       "id": "article-1798028215572",
       "title": "ስፔሻሊስት ሓካይምን ዘመናዊ መሳርሒታትን ኣብ ሓደ ማእኸል፦ ግዕዝ ሆስፒታል",
       "date": "2026-12-23",
