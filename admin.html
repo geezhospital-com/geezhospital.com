@@ -809,7 +809,8 @@ async function ghGetJson(path){
     const decoded = decodeURIComponent(escape(atob(existing.content.replace(/\n/g,''))));
     return {data: JSON.parse(decoded), sha: existing.sha};
   }catch(e){
-    return {data: null, sha: null};
+    if(/404/.test(e.message)) return {data: {}, sha: null};
+    throw new Error('Could not read '+path+' from GitHub ('+e.message+'). Token ወይ internet ርአ፣ ድሕሪ ሓደ ደቒቕ ደጊምካ ፈትን።');
   }
 }
 async function ghPutJson(path, obj, sha, message){
@@ -821,7 +822,7 @@ async function ghUpdateJsonWithRetry(path, mutatorFn, message, maxRetries = 6) {
   let lastErr;
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     const { data, sha } = await ghGetJson(path);
-    const newData = mutatorFn(data);
+    const newData = mutatorFn(data || {});
     try {
       return await ghPutJson(path, newData, sha, message);
     } catch (err) {
