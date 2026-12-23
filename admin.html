@@ -491,6 +491,12 @@ a{text-decoration:none;color:inherit}
             <a href="https://github.com/settings/tokens/new?scopes=repo" target="_blank">ሓዲሽ token ምፍጣር →</a>
           </p>
         </div>
+        <div class="config-field">
+          <label>Make.com Webhook URL (Facebook auto-post)</label>
+          <input type="text" id="cfgWebhook" placeholder="https://hook.eu2.make.com/...">
+          <p class="hint">ኣብ Make.com Custom Webhook URL ኣእትዎ።</p>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;margin-bottom:14px"><input type="checkbox" id="cfgFbOn"> Facebook ብኣውቶማቲክ ለጥፍ</label>
         <button class="btn-primary" onclick="saveConfig()"><i class="fas fa-save"></i> Save Settings</button>
         <div id="configStatus" class="status-banner" style="margin-top:16px"></div>
       </div>
@@ -591,6 +597,8 @@ function enterAdmin(){
   document.getElementById('cfgOwner2').value=cfg.owner;
   document.getElementById('cfgRepo2').value=cfg.repo;
   document.getElementById('cfgToken2').value=cfg.token;
+  document.getElementById('cfgWebhook').value=cfg.webhook||'';
+  document.getElementById('cfgFbOn').checked=!!cfg.fbOn;
   document.getElementById('artDate').valueAsDate=new Date();
 }
 
@@ -1056,8 +1064,18 @@ async function publishArticle(){
         return data;
       }, `Add slug to article: ${title}`);
     } catch(e) { console.warn('Article page creation failed:',e.message); }
+    let fbMsg='';
+    if(cfg.fbOn&&cfg.webhook){
+      try{
+        const sl=newArticle.slug;
+        const postUrl=sl?'https://geezhospital.com/news/'+sl+'.html':'https://geezhospital.com/news.html';
+        const img=imagePaths.length?'https://raw.githubusercontent.com/'+cfg.owner+'/'+cfg.repo+'/main/'+imagePaths[0]:'';
+        await fetch(cfg.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({title:title,description:excerpt,postUrl:postUrl,image:img})});
+        fbMsg=' · Facebook ተላኢኹ ✓';
+      }catch(e){fbMsg=' · Facebook ኣይተላእኸን: '+e.message;}
+    }
     setProgress(100);
-    showStatus('publishStatus','success','✅ Article published! ድሕሪ 1 ደቒቓ ኣብ news page ይርኤ።');
+    showStatus('publishStatus','success','✅ Article published! ድሕሪ 1 ደቒቓ ኣብ news page ይርኤ።'+fbMsg);
     document.getElementById('artTitle').value='';
     document.getElementById('artExcerpt').value='';
     document.getElementById('artBody').value='';
@@ -1414,6 +1432,8 @@ function saveConfig(){
   cfg.owner=document.getElementById('cfgOwner2').value.trim();
   cfg.repo=document.getElementById('cfgRepo2').value.trim();
   cfg.token=document.getElementById('cfgToken2').value.trim();
+  cfg.webhook=document.getElementById('cfgWebhook').value.trim();
+  cfg.fbOn=document.getElementById('cfgFbOn').checked;
   saveConfigStore(cfg);
   showStatus('configStatus','success','Settings saved.');
 }
