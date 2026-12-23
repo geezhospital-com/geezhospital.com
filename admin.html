@@ -1064,7 +1064,7 @@ async function publishArticle(){
       const slug = makeSlug(title);
       newArticle.slug = slug;
       const coverImg = imagePaths.length > 0
-        ? `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/main/${imagePaths[0]}`
+        ? `https://geezhospital.com/${imagePaths[0]}`
         : 'https://geezhospital.com/images/og-cover.jpg';
       const articlePageHtml = generateArticlePage(newArticle, coverImg);
       const articleContent  = btoa(unescape(encodeURIComponent(articlePageHtml)));
@@ -1079,7 +1079,7 @@ async function publishArticle(){
       try{
         const sl=newArticle.slug;
         const postUrl=sl?'https://geezhospital.com/news/'+sl+'.html':'https://geezhospital.com/news.html';
-        const img=imagePaths.length?'https://raw.githubusercontent.com/'+cfg.owner+'/'+cfg.repo+'/main/'+imagePaths[0]:'';
+        const img=imagePaths.length?'https://geezhospital.com/'+imagePaths[0]:'';
         await fetch(cfg.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({title:title,description:excerpt,postUrl:postUrl,image:img})});
         fbMsg=' · Facebook ተላኢኹ ✓';
       }catch(e){fbMsg=' · Facebook ኣይተላእኸን: '+e.message;}
@@ -1281,7 +1281,7 @@ function generateArticlePage(art, coverImg) {
   var imgSlider = '';
   if (images.length > 0) {
     images.forEach(function(src, i) {
-      var raw = 'https://raw.githubusercontent.com/' + cfg.owner + '/' + cfg.repo + '/main/' + src;
+      var raw = 'https://geezhospital.com/' + src;
       imgSlider += '<div class="slide' + (i===0?' active':'') + '">';
       imgSlider += '<img src="' + raw + '" alt="' + safeTitle + ' photo ' + (i+1) + '" loading="' + (i===0?'eager':'lazy') + '">';
       imgSlider += '</div>';
@@ -1303,7 +1303,7 @@ function generateArticlePage(art, coverImg) {
   }
 
   var schemaImg = images.length > 0
-    ? '"image":"https://raw.githubusercontent.com/' + cfg.owner + '/' + cfg.repo + '/main/' + images[0] + '",'
+    ? '"image":"https://geezhospital.com/' + images[0] + '",'
     : '';
 
   var shareUrl = encodeURIComponent(canonical);
@@ -1623,7 +1623,7 @@ async function saveEdit() {
     }, `Edit article: ${title}`);
     try {
       if (savedArt) {
-        const cover = imagePaths.length ? `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/main/${imagePaths[0]}` : 'https://geezhospital.com/images/og-cover.jpg';
+        const cover = imagePaths.length ? `https://geezhospital.com/${imagePaths[0]}` : 'https://geezhospital.com/images/og-cover.jpg';
         await putPage(`news/${savedArt.slug}.html`, generateArticlePage(savedArt, cover));
       }
     } catch(e) { console.warn('Article page update failed:', e.message); }
