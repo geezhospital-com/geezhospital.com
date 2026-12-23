@@ -1387,6 +1387,16 @@ function generateArticlePage(art, coverImg) {
     '.art-cta h3{font-family:\'Cormorant Garamond\',serif;font-size:1.5rem;margin-bottom:8px}\n' +
     '.art-cta p{font-size:.88rem;color:rgba(255,255,255,.72);margin-bottom:18px}\n' +
     '.art-cta a{background:#fff;color:#0B7B7B;padding:11px 26px;border-radius:999px;font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;gap:8px}\n' +
+    '.art-nav{background:#fff;border-bottom:1px solid #EEF2F6;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(15,23,42,.05)}\n' +
+    '.art-nav .inner{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch}\n' +
+    '.art-nav a{padding:14px 14px;font-size:.88rem;font-weight:600;color:#334155;white-space:nowrap;border-bottom:3px solid transparent}\n' +
+    '.art-nav a:hover{color:#0B7B7B;border-bottom-color:#0B7B7B}\n' +
+    '.art-nav a.on{color:#0B7B7B;border-bottom-color:#0B7B7B}\n' +
+    '.art-visit{display:flex;justify-content:center;margin:26px 0 8px}\n' +
+    '.art-visit a{background:#0B7B7B;color:#fff;padding:13px 30px;border-radius:999px;font-weight:700;display:inline-flex;gap:9px;align-items:center}\n' +
+    '.art-footer{background:#0A1F3D;color:rgba(255,255,255,.75);margin-top:40px;padding:34px 20px;text-align:center;font-size:.86rem}\n' +
+    '.art-footer .links{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-bottom:14px}\n' +
+    '.art-footer a{color:#fff}\n' +
     '<\/style>\n' +
     '<\/head>\n<body>\n' +
     '<div class="art-topbar">\n' +
@@ -1395,6 +1405,17 @@ function generateArticlePage(art, coverImg) {
     '    <a href="tel:+251920008338"><i class="fas fa-phone"><\/i> +251 920 008 338<\/a>\n' +
     '    <a href="../contact.html"><i class="fas fa-calendar-check"><\/i> Book Appointment<\/a>\n' +
     '  <\/div>\n<\/div>\n' +
+    '<nav class="art-nav"><div class="inner">\n' +
+    '  <a href="../index.html"><i class="fas fa-home"><\/i> Home<\/a>\n' +
+    '  <a href="../about.html">About<\/a>\n' +
+    '  <a href="../services.html">Services<\/a>\n' +
+    '  <a href="../doctors.html">Doctors<\/a>\n' +
+    '  <a href="../departments.html">Departments<\/a>\n' +
+    '  <a href="../news.html" class="on">News<\/a>\n' +
+    '  <a href="../facilities.html">Facilities<\/a>\n' +
+    '  <a href="../vacancy.html">Vacancy<\/a>\n' +
+    '  <a href="../contact.html">Contact<\/a>\n' +
+    '<\/div><\/nav>\n' +
     '<div class="breadcrumb"><div class="inner">\n' +
     '  <a href="../index.html"><i class="fas fa-home"><\/i> Home<\/a>\n' +
     '  <i class="fas fa-chevron-right" style="font-size:.65rem"><\/i>\n' +
@@ -1425,7 +1446,13 @@ function generateArticlePage(art, coverImg) {
     '    <a href="../contact.html"><i class="fas fa-calendar-check"><\/i> Book an Appointment<\/a>\n' +
     '  <\/div>\n' +
     '  <a href="../news.html" class="art-back"><i class="fas fa-arrow-left"><\/i> Back to News<\/a>\n' +
+    '  <div class="art-visit"><a href="https:\/\/geezhospital.com\/"><i class="fas fa-hospital"><\/i> Visit Geez Hospital Website<\/a><\/div>\n' +
     '<\/div>\n' +
+    '<footer class="art-footer">\n' +
+    '  <div class="links"><a href="..\/index.html">Home<\/a><a href="..\/services.html">Services<\/a><a href="..\/doctors.html">Doctors<\/a><a href="..\/news.html">News<\/a><a href="..\/vacancy.html">Vacancy<\/a><a href="..\/contact.html">Contact<\/a><\/div>\n' +
+    '  <div>Geez Hospital &mdash; Axum, Tigray &middot; +251 920 008 338 &middot; geezhospital@gmail.com<\/div>\n' +
+    '  <div style="margin-top:8px;opacity:.7">&copy; Geez Hospital. All rights reserved.<\/div>\n' +
+    '<\/footer>\n' +
     '<script>\n' +
     'var slides=document.querySelectorAll(\'#artSlider .slide\');\n' +
     'var dots=document.querySelectorAll(\'#artDots span\');\n' +
