@@ -1012,6 +1012,16 @@ function setProgress(pct){
   document.getElementById('progressBar').style.width=pct+'%';
 }
 
+function makeSlug(title){
+  var base=(title||'').toLowerCase().replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-').replace(/-+/g,'-').slice(0,40).replace(/^-|-$/g,'');
+  if(!base)base='news';
+  return base+'-'+Date.now().toString(36);
+}
+async function putPage(path,html){
+  var sha=null;
+  try{var ex=await ghGet(path);sha=ex.sha;}catch(e){}
+  await ghPut(path,btoa(unescape(encodeURIComponent(html))),sha,'Update article page: '+path);
+}
 async function publishArticle(){
   const title=document.getElementById('artTitle').value.trim();
   const date=document.getElementById('artDate').value;
@@ -1051,8 +1061,7 @@ async function publishArticle(){
     setProgress(85);
     showStatus('publishStatus','loading','Creating SEO article page...');
     try {
-      const slug = title.toLowerCase()
-        .replace(/[^\w\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').slice(0,60);
+      const slug = makeSlug(title);
       newArticle.slug = slug;
       const coverImg = imagePaths.length > 0
         ? `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/main/${imagePaths[0]}`
@@ -1600,15 +1609,24 @@ async function saveEdit() {
       imagePaths.push(`images/news/${pf.name}`);
     }
 
+    let savedArt=null;
     await ghUpdateJsonWithRetry('data/news.json', (data) => {
-      data.articles = data.articles.map(a => {
+      data.articles = (data.articles||[]).map(a => {
         if (a.id !== id) return a;
         const updated = {...a, title, date, category, excerpt, body: body||excerpt, images: imagePaths};
+        if (!updated.slug || updated.slug==='geez-hospital' || !/-[a-z0-9]{5,}$/.test(updated.slug)) updated.slug = makeSlug(title);
         if (link) updated.link = link; else delete updated.link;
+        savedArt = updated;
         return updated;
       });
       return data;
     }, `Edit article: ${title}`);
+    try {
+      if (savedArt) {
+        const cover = imagePaths.length ? `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/main/${imagePaths[0]}` : 'https://geezhospital.com/images/og-cover.jpg';
+        await putPage(`news/${savedArt.slug}.html`, generateArticlePage(savedArt, cover));
+      }
+    } catch(e) { console.warn('Article page update failed:', e.message); }
 
     showStatus('editStatus','success','✅ Article updated successfully!');
     setTimeout(() => { closeEditModal(); loadArticleList(); }, 1500);
