@@ -128,10 +128,20 @@
       transition: opacity .5s ease;
     }
     .card-slider .slide.active { opacity: 1; }
+    .card-slider .slide::before,
+    .modal-slider .slide::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background: var(--bg) center / cover no-repeat;
+      filter: blur(18px) brightness(.85);
+      transform: scale(1.1);
+    }
     .card-slider img {
+      position: relative;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
     .card-slider .img-placeholder {
@@ -339,7 +349,8 @@
     }
     .modal-slider .slide.active { opacity: 1; }
     .modal-slider img {
-      width: 100%; height: 100%; object-fit: cover;
+      position: relative;
+      width: 100%; height: 100%; object-fit: contain;
     }
     .modal-slider .img-placeholder {
       width: 100%; height: 100%;
@@ -713,6 +724,7 @@ function buildSlider(container, images, prefix) {
   images.forEach((src, i) => {
     const slide = document.createElement('div');
     slide.className = 'slide' + (i === 0 ? ' active' : '');
+    slide.style.setProperty('--bg', 'url("' + src + '")');
     const img = document.createElement('img');
     img.src = src;
     img.alt = 'News image ' + (i+1);
@@ -865,6 +877,7 @@ function openModal(art) {
     modalImages.forEach((src, i) => {
       const slide = document.createElement('div');
       slide.className = 'slide' + (i === 0 ? ' active' : '');
+      slide.style.setProperty('--bg', 'url("' + src + '")');
       const img = document.createElement('img');
       img.src = src; img.alt = 'Photo '+(i+1);
       img.onerror = function(){ this.parentElement.innerHTML = '<div class="img-placeholder"><i class="fas fa-image"></i></div>'; };
