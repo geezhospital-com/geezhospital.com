@@ -1282,7 +1282,7 @@ function generateArticlePage(art, coverImg) {
   if (images.length > 0) {
     images.forEach(function(src, i) {
       var raw = 'https://geezhospital.com/' + src;
-      imgSlider += '<div class="slide' + (i===0?' active':'') + '">';
+      imgSlider += '<div class="slide' + (i===0?' active':'') + '" style="--bg:url(\'' + raw + '\')">';
       imgSlider += '<img src="' + raw + '" alt="' + safeTitle + ' photo ' + (i+1) + '" loading="' + (i===0?'eager':'lazy') + '">';
       imgSlider += '</div>';
     });
@@ -1366,10 +1366,11 @@ function generateArticlePage(art, coverImg) {
     '.art-title{font-family:\'Cormorant Garamond\',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:600;color:#0A1F3D;line-height:1.2;margin-bottom:14px}\n' +
     '.art-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:.83rem;color:#64748B;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid #EEF2F6}\n' +
     '.art-meta i{color:#0B7B7B}\n' +
-    '.art-slider{position:relative;border-radius:16px;overflow:hidden;margin-bottom:36px;background:#E8F4F4;aspect-ratio:16/9}\n' +
-    '.art-slider .slide{position:absolute;inset:0;opacity:0;transition:opacity .5s}\n' +
+    '.art-slider{position:relative;border-radius:16px;overflow:hidden;margin-bottom:36px;background:#E8F4F4;aspect-ratio:4/3}\n' +
+    '.art-slider .slide{position:absolute;inset:0;opacity:0;transition:opacity .5s;overflow:hidden}\n' +
+    '.art-slider .slide::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover no-repeat;filter:blur(18px) brightness(.85);transform:scale(1.1)}\n' +
     '.art-slider .slide.active{opacity:1}\n' +
-    '.art-slider img{width:100%;height:100%;object-fit:cover}\n' +
+    '.art-slider img{position:relative;width:100%;height:100%;object-fit:contain}\n' +
     '.art-slider .no-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;color:#0B7B7B;opacity:.3}\n' +
     '.slider-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px}\n' +
     '.slider-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;transition:.2s}\n' +
